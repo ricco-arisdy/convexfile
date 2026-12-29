@@ -1,0 +1,31 @@
+# Internal planning documents
+/docs/planning/
+
+# Private files and conversion data
+/private/
+/testdata/private/
+
+# Build artifacts
+/bin/
+/dist/
+*.exe
+
+# Go test artifacts
+*.test
+*.out
+
+# Environment files and credentials
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Local editor settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
