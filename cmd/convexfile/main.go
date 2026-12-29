@@ -8,6 +8,7 @@ import (
 	"github.com/ricco-arisdy/convexfile/internal/application"
 	"github.com/ricco-arisdy/convexfile/internal/cli"
 	"github.com/ricco-arisdy/convexfile/internal/conversion"
+	"github.com/ricco-arisdy/convexfile/internal/engine"
 )
 
 func main() {
@@ -25,7 +26,7 @@ func run() int {
 
 	service := application.NewService(
 		registry,
-		nil,
+		engine.CheckDependencies,
 		nil,
 		nil,
 	)
