@@ -6,12 +6,14 @@ import (
 )
 
 // Route represents an approved conversion direction.
+
 type Route struct {
-	SourceFormat string
-	TargetFormat string
-	Module       string
-	Dependencies []string
-	Converter    Converter
+	SourceFormat  string
+	TargetFormat  string
+	Module        string
+	Bidirectional bool
+	Dependencies  []string
+	Converter     Converter
 }
 
 // Registry stores the approved conversion directions.
@@ -25,18 +27,20 @@ func NewRegistry() *Registry {
 
 	add := func(module, source, target string, bidirectional bool, dependencies ...string) {
 		registry.routes = append(registry.routes, Route{
-			SourceFormat: source,
-			TargetFormat: target,
-			Module:       module,
-			Dependencies: slices.Clone(dependencies),
+			SourceFormat:  source,
+			TargetFormat:  target,
+			Module:        module,
+			Bidirectional: bidirectional,
+			Dependencies:  slices.Clone(dependencies),
 		})
 
 		if bidirectional {
 			registry.routes = append(registry.routes, Route{
-				SourceFormat: target,
-				TargetFormat: source,
-				Module:       module,
-				Dependencies: slices.Clone(dependencies),
+				SourceFormat:  target,
+				TargetFormat:  source,
+				Module:        module,
+				Bidirectional: true,
+				Dependencies:  slices.Clone(dependencies),
 			})
 		}
 	}
